@@ -1,0 +1,82 @@
+flowchart LR
+
+%% Elements Declaration
+    %% Pages
+        LoginPage[fa:fa-home Página de Login]
+        SignUpPage[fa:fa-sign-in Página de Cadastro]
+        AdminProfilePage[fa:fa-user-tie Perfil de Usuário Administrador]
+        MemberProfilePage[fa:fa-user Perfil de Usuário
+        Membro]
+        TeamPage[fa:fa-users Página da Equipe]
+        DashboardPage[fa:fa-chart-line Página do Dashboard]
+
+    %% Pages Components
+        %% Child Component
+            TasksList[/fa:fa-book Lista de Tarefas/]
+            TeamsList[/fa:fa-list Lista de Equipes/]
+            UpdateProfile[/Atualizar Dados/]
+            Charts[/Gráficos de Desempenho/]
+            Metrics[/Métricas de Desempenho/]
+            Log[/Histórico de Atividades/]
+       
+        %% Modals
+            TaskModal[[fa:fa-file Modal da Tarefa]]
+            InviteMembersModal[[Modal Convidar Membros]]
+            CreateTaskModal[[Modal Criar Tarefa]]
+            GenerateReportsButton[[Modal Gerar Relatorios]]
+       
+        %% Buttons
+            RecoveryService([fa:fa-key Recuperar Senha])
+            CreateTeamButton([Criar Equipe])
+            CreateTaskButton([Criar Tarefa])
+            InviteMembersButton([Convidar Membros])
+            GetProjectInfoButton([Informações do Projeto])
+            GenerateReports([Gerar Relatórios])
+       
+        %% Flow Utilities
+            Start((fa:fa-car Ponto de Partida))
+
+        %% Flow Conditional
+            isAdmin{fa:fa-person-military-pointing conta possui nível Administrador?}
+   
+%%Application Flow
+    %% Login
+        Start --> LoginPage
+        LoginPage --> |não possui conta?| SignUpPage
+        SignUpPage --> |conta criada!| LoginPage
+        LoginPage --> |esqueceu a senha?| RecoveryService
+        RecoveryService --> |senha restaurada!| LoginPage
+        LoginPage --> |fazer log in| isAdmin
+        isAdmin --> |não| MemberProfilePage
+        isAdmin --> |sim| AdminProfilePage
+   
+    %% Member
+        MemberProfilePage --> |ver tarefas| TasksList
+        MemberProfilePage --> |ver equipes| TeamsList
+        MemberProfilePage --> |dados desatualizados?| UpdateProfile
+        TeamsList --> |clicar na equipe| TeamPage
+        TasksList --> |clicar na tarefa| TaskModal
+        TeamPage --> |clicar na tarefa| TaskModal
+
+    %% Admin
+        AdminProfilePage --> |ver tarefas| TasksList
+        AdminProfilePage --> |ver equipes| TeamsList
+        AdminProfilePage --> |dados desatualizados?| UpdateProfile
+        AdminProfilePage --> |criar equipe| CreateTeamButton
+        CreateTeamButton --> |equipe criada!| TeamPage
+        TeamPage --> |convidar membros| InviteMembersButton
+        InviteMembersButton --> InviteMembersModal
+        InviteMembersModal --> |equipe formada!| TeamPage
+        TeamPage --> |criar tarefa| CreateTaskButton
+        CreateTaskButton --> CreateTaskModal
+        CreateTaskModal --> |tarefa criada!| TeamPage
+        TeamPage --> |ver informações| GetProjectInfoButton
+        GetProjectInfoButton --> DashboardPage
+    %% Dashboard
+        DashboardPage --> |ver gráficos| Charts
+        DashboardPage --> |ver métricas| Metrics
+        DashboardPage --> |ver histórico de atividades| Log
+        DashboardPage --> |gerar relatórios| GenerateReports
+
+    %% Reports
+        GenerateReports --> GenerateReportsButton
