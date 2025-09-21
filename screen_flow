@@ -2,31 +2,31 @@ flowchart LR
 
 %% Elements Declaration
     %% Pages
-        LoginPage[fa:fa-home Página de Login]
-        SignUpPage[fa:fa-sign-in Página de Cadastro]
-        AdminProfilePage[fa:fa-user-tie Perfil de Usuário Administrador]
-        MemberProfilePage[fa:fa-user Perfil de Usuário
+        LoginPage[Página de Login]
+        SignUpPage[Página de Cadastro]
+        AdminProfilePage[Perfil de Usuário Administrador]
+        MemberProfilePage[Perfil de Usuário
         Membro]
-        TeamPage[fa:fa-users Página da Equipe]
-        DashboardPage[fa:fa-chart-line Página do Dashboard]
+        TeamPage[Página da Equipe]
+        DashboardPage[Página do Dashboard]
 
     %% Pages Components
         %% Child Component
-            TasksList[/fa:fa-book Lista de Tarefas/]
-            TeamsList[/fa:fa-list Lista de Equipes/]
+            TasksList[/Lista de Tarefas/]
+            TeamsList[/Lista de Equipes/]
             UpdateProfile[/Atualizar Dados/]
             Charts[/Gráficos de Desempenho/]
             Metrics[/Métricas de Desempenho/]
             Log[/Histórico de Atividades/]
        
         %% Modals
-            TaskModal[[fa:fa-file Modal da Tarefa]]
+            TaskModal[[Modal da Tarefa]]
             InviteMembersModal[[Modal Convidar Membros]]
             CreateTaskModal[[Modal Criar Tarefa]]
             GenerateReportsButton[[Modal Gerar Relatorios]]
        
         %% Buttons
-            RecoveryService([fa:fa-key Recuperar Senha])
+            RecoveryService([Recuperar Senha])
             CreateTeamButton([Criar Equipe])
             CreateTaskButton([Criar Tarefa])
             InviteMembersButton([Convidar Membros])
@@ -34,10 +34,10 @@ flowchart LR
             GenerateReports([Gerar Relatórios])
        
         %% Flow Utilities
-            Start((fa:fa-car Ponto de Partida))
+            Start((Ponto de Partida))
 
         %% Flow Conditional
-            isAdmin{fa:fa-person-military-pointing conta possui nível Administrador?}
+            isAdmin{conta possui nível Administrador?}
    
 %%Application Flow
     %% Login
